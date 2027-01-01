@@ -2,11 +2,7 @@
 
 Scales non-production ECS services to zero at 19:00 on weekdays and restores them at 07:00, so idle environments stop costing money. Opt a service in with the tag `nightshift=true`.
 
-```mermaid
-flowchart LR
-  S[EventBridge Scheduler] -- park / wake --> L[Lambda] --> ECS[Tagged ECS services]
-  L -- saves the size as a tag --> ECS
-```
+![nightshift architecture on AWS](docs/architecture.png)
 
 ## Behaviour
 
